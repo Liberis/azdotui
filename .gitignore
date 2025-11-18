@@ -85,3 +85,8 @@ src/__pycache__/
 *.egg
 *.manifest
 
+
+
+# Added by cargo
+
+/target

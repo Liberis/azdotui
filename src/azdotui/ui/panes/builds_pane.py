@@ -8,6 +8,7 @@ from collections import defaultdict
 from dateutil import parser  # Import dateutil.parser
 
 from .base_pane import BasePane
+from azdotui.utils.enums import InputAction
 
 logger = logging.getLogger(__name__)
 
@@ -149,8 +150,7 @@ class BuildsPane(BasePane):
     async def handle_input(self, key):
         if key == ord('c'):
             # 'c' key pressed, start input mode to cancel builds
-            self.layout.start_input_mode(prompt="Cancel all running and queued builds? (y/n): ")
-            self.layout.input_action = 'cancel_builds'
+            self.layout.set_input_mode(prompt="Cancel all running and queued builds? (y/n): ", action=InputAction.CANCEL_BUILDS)
         else:
             pass  # Other keys can be handled here
 
